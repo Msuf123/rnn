@@ -21,7 +21,7 @@ def bptt(
         W_hh.T @ delta_tplus1a
     )
 
-    delta_ta = delta_th * sigmoid_diff(a_t)
+    delta_ta = delta_th * (1 - h_t ** 2)
 
     dW_hy = delta_ty @ h_t.T
     dW_hh = delta_ta @ h_tminus1.T

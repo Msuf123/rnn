@@ -1,2 +1,6 @@
 .venv
 .env
+*.tgz
+dialogs
+*.txt
+**/_*

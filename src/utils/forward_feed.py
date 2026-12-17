@@ -27,7 +27,7 @@ def forward_pass(W_xh, W_hh, W_hy, b_h, b_y, x_t, h_tminus1):
     x_t = x_t.reshape(-1, 1)
 
     a_t = W_xh @ x_t + W_hh @ h_tminus1 + b_h
-    h_t = sigmoid(a_t)
+    h_t = np.tanh(a_t)  
 
     logits = W_hy @ h_t + b_y
     y_pred_t = softmax(logits)

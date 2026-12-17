@@ -28,15 +28,14 @@ data = np.array([char_to_idx[ch] for ch in text])
 # -------------------------------
 
 n = vocab_size
-m = 128
+m = 256
 k = vocab_size
 
 W_xh, W_hh, W_hy, b_h, b_y = initialise(n, m, k)
 
-learning_rate = 0.01
-sequence_length = 25
-epochs = 100
-
+learning_rate = 0.005
+sequence_length = 100
+epochs = 50
 
 # -------------------------------
 # 3. One-hot encoding
