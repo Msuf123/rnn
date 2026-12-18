@@ -10,32 +10,39 @@ from utils.back_propogation_activation import rnn_backward
 # 1. Load your training text
 # -------------------------------
 
-with open("book.txt", "r", encoding="utf-8") as file:
-    text = file.read()
+# with open("clean_book.txt", "r", encoding="utf-8") as file:
+#     text = file.read()
 
+# chars = sorted(set(text))
+
+# vocab_size = len(chars)
+
+# char_to_idx = {ch: i for i, ch in enumerate(chars)}
+# idx_to_char = {i: ch for i, ch in enumerate(chars)}
+
+# data = np.array([char_to_idx[ch] for ch in text])
+with open("clean_book.txt", "r", encoding="utf-8") as file:
+    text = file.read(99_999_00)
 chars = sorted(set(text))
 
 vocab_size = len(chars)
 
 char_to_idx = {ch: i for i, ch in enumerate(chars)}
 idx_to_char = {i: ch for i, ch in enumerate(chars)}
-
 data = np.array([char_to_idx[ch] for ch in text])
-
-
 # -------------------------------
 # 2. Model configuration
 # -------------------------------
 
 n = vocab_size
-m = 256
+m = 128
 k = vocab_size
 
 W_xh, W_hh, W_hy, b_h, b_y = initialise(n, m, k)
 
-learning_rate = 0.005
-sequence_length = 100
-epochs = 50
+learning_rate = 0.05
+sequence_length = 50
+epochs = 25
 
 # -------------------------------
 # 3. One-hot encoding
